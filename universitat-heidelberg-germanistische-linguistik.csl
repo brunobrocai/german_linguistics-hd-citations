@@ -4,17 +4,17 @@
   <info>
     <title>Universität Heidelberg - Germanistische Linguistik (Deutsch)</title>
     <id>http://www.zotero.org/styles/universitat-heidelberg-germanistische-linguistik</id>
-    <link href="http://www.zotero.org/styles/universitat-mannheim-germanistische-linguistik" rel="self"/>
+    <link href="http://www.zotero.org/styles/universitat-heidelberg-germanistische-linguistik" rel="self"/>
     <link href="http://www.zotero.org/styles/universitat-mannheim-germanistische-linguistik" rel="template"/>
     <link href="https://www.gs.uni-heidelberg.de/md/neuphil/gs/abteilungen/linguistik/vademecum_germanistische_linguistik_final.pdf" rel="documentation"/>
-    <contributor>
+    <author>
       <name>Bruno Brocai</name>
-      <email>bruno.brocai@stud.uni-heidelberg.de</email>
-    </contributor>
+      <email>bruno.brocai@gs.uni-heidelberg.de</email>
+    </author>
     <category citation-format="author-date"/>
     <category field="linguistics"/>
     <category field="humanities"/>
-    <summary>Inoffcial citation style for German linguistics in Heidelberg according to the Vademecum 2021</summary>
+    <summary>Unofficial citation style for German linguistics in Heidelberg according to the Vademecum 2021</summary>
     <updated>2026-12-01T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
@@ -37,14 +37,14 @@
     <text term="anonymous" form="short"/>
   </macro>
   <macro name="author">
-	<names variable="author" delimiter="/">
-	  <name delimiter="/" delimiter-precedes-et-al="never" delimiter-precedes-last="always" name-as-sort-order="all"/>
-	  <label form="short" prefix=" (" suffix=")"/>
-	  <substitute>
-	    <text macro="editor"/>
-	    <text macro="anon"/>
-	  </substitute>
-	</names>
+    <names variable="author" delimiter="/">
+      <name delimiter="/" delimiter-precedes-et-al="never" delimiter-precedes-last="always" name-as-sort-order="all"/>
+      <label form="short" prefix=" (" suffix=")"/>
+      <substitute>
+        <text macro="editor"/>
+        <text macro="anon"/>
+      </substitute>
+    </names>
   </macro>
   <macro name="author-short">
     <names variable="author" delimiter="/">
@@ -55,47 +55,47 @@
         <text macro="anon"/>
       </substitute>
     </names>
-</macro>
+  </macro>
 
-<macro name="access">
-  <choose>
-    <if match="all" variable="URL">
-      <choose>
-        <if match="any" type="webpage post-weblog post">
-          <text value="Online unter: "/>
-          <text variable="URL"/>
-          <date variable="accessed" prefix=" (konsultiert am " suffix=")">
-            <date-part name="day" form="numeric-leading-zeros" suffix="."/>
-            <date-part name="month" form="numeric-leading-zeros" suffix="."/>
-            <date-part name="year" form="long"/>
-          </date>
-        </if>
-      </choose>
-    </if>
-  </choose>
-</macro>
+  <macro name="access">
+    <choose>
+      <if match="all" variable="URL">
+        <choose>
+          <if match="any" type="webpage post-weblog post">
+            <text value="Online unter: "/>
+            <text variable="URL"/>
+            <date variable="accessed" prefix=" (konsultiert am " suffix=")">
+              <date-part name="day" form="numeric-leading-zeros" suffix="."/>
+              <date-part name="month" form="numeric-leading-zeros" suffix="."/>
+              <date-part name="year" form="long"/>
+            </date>
+          </if>
+        </choose>
+      </if>
+    </choose>
+  </macro>
 
-<macro name="title">
-  <choose>
-    <if type="book" variable="volume" match="all">
-      <text variable="title" text-case="title" font-style="italic"/>
-      <text variable="volume" form="short" prefix=", Bd. "/>
-    </if>
-    <else-if type="book" variable="number-of-volumes" match="all">
-      <text variable="title" text-case="title" font-style="italic"/>
-      <text variable="number-of-volumes" prefix=", " suffix=" Bände"/>
-    </else-if>
-    <else-if type="book thesis" match="any">
-      <text variable="title" text-case="title" font-style="italic"/>
-    </else-if>
-    <else-if variable="URL" match="any">
-      <text variable="title" text-case="title" font-style="italic"/>
-    </else-if>
-    <else>
-      <text variable="title" text-case="title"/>
-    </else>
-  </choose>
-</macro>
+  <macro name="title">
+    <choose>
+      <if type="book" variable="volume" match="all">
+        <text variable="title" text-case="title" font-style="italic"/>
+        <text variable="volume" form="short" prefix=", Bd. "/>
+      </if>
+      <else-if type="book" variable="number-of-volumes" match="all">
+        <text variable="title" text-case="title" font-style="italic"/>
+        <text variable="number-of-volumes" prefix=", " suffix=" Bände"/>
+      </else-if>
+      <else-if type="book thesis" match="any">
+        <text variable="title" text-case="title" font-style="italic"/>
+      </else-if>
+      <else-if variable="URL" match="any">
+        <text variable="title" text-case="title" font-style="italic"/>
+      </else-if>
+      <else>
+        <text variable="title" text-case="title"/>
+      </else>
+    </choose>
+  </macro>
   <macro name="genre">
     <choose>
       <if type="report" match="any">
