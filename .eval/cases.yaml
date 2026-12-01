@@ -1,0 +1,234 @@
+# Test cases copied from the Vademecum Germanistische Linguistik (Heidelberg),
+# ~/Studium/vademecum_germanistische_linguistik_final.pdf
+#
+# entries:    one bibliography entry each. "expected" is the line exactly as the
+#             Vademecum prints it. *...* marks italics. The final period of an
+#             italic title is written outside the stars (you cannot see the difference).
+# citations:  citations in the running text (section 2.2.3).
+#
+# Entry data is written like Zotero stores it (CSL types and field names).
+# run_eval.py turns the same data into a .bib file for the LaTeX style.
+# Names: "Family, Given". Several places: "Berlin/Boston".
+
+entries:
+
+  # --- 2.2.4.1 Monographien ---
+  - id: auer1999
+    source: Vademecum 2.2.4.1
+    type: book
+    author: [Auer, Peter]
+    year: 1999
+    title: "Sprachliche Interaktion. Eine Einführung anhand von 22 Klassikern"
+    place: Tübingen
+    publisher: Niemeyer
+    expected: "Auer, Peter (1999): *Sprachliche Interaktion. Eine Einführung anhand von 22 Klassikern*. Tübingen: Niemeyer."
+
+  - id: auer2013
+    source: Vademecum 2.2.4.1
+    type: book
+    author: [Auer, Peter]
+    year: 2013
+    title: "Sprachliche Interaktion. Eine Einführung anhand von 22 Klassikern"
+    edition: "2. akt. Aufl."
+    place: Berlin/Boston
+    publisher: de Gruyter
+    expected: "Auer, Peter (2013): *Sprachliche Interaktion. Eine Einführung anhand von 22 Klassikern*. 2. akt. Aufl. Berlin/Boston: de Gruyter."
+
+  - id: eisenberg1998
+    source: Vademecum 2.2.4.1
+    type: book
+    author: [Eisenberg, Peter]
+    year: 1998
+    title: "Grundriss der deutschen Grammatik"
+    place: Stuttgart/Weimar
+    publisher: J.B. Metzler
+    expected: "Eisenberg, Peter (1998): *Grundriss der deutschen Grammatik*. Stuttgart/Weimar: J.B. Metzler."
+
+  # The Vademecum has a stray space in "Heinz/ Rothweiler"; removed here.
+  - id: meibauer2015
+    source: Vademecum 2.2.4.1
+    type: book
+    author: [Meibauer, Jörg, Demske, Ulrike, Geilfuss-Wolfgang, Jochen, Pafel, Jürgen, Ramers, Karl Heinz, Rothweiler, Monika, Steinbach, Markus]
+    year: 2015
+    title: "Einführung in die germanistische Linguistik"
+    edition: "3., überarb. und akt. Aufl."
+    place: Stuttgart/Weimar
+    publisher: J.B. Metzler
+    expected: "Meibauer, Jörg/Demske, Ulrike/Geilfuss-Wolfgang, Jochen/Pafel, Jürgen/Ramers, Karl Heinz/Rothweiler, Monika/Steinbach, Markus (2015): *Einführung in die germanistische Linguistik*. 3., überarb. und akt. Aufl. Stuttgart/Weimar: J.B. Metzler."
+
+  # --- 2.2.4.2 Sammelbände ---
+  - id: auer2013space
+    source: Vademecum 2.2.4.2
+    type: book
+    editor: [Auer, Peter, Hilpert, Martin, Stukenbrock, Anja, Szmrecsanyi, Benedikt]
+    year: 2013
+    title: "Space in Language and Linguistics: Geographical, Interactional, and Cognitive Perspectives"
+    place: Berlin/Boston
+    publisher: de Gruyter
+    expected: "Auer, Peter/Hilpert, Martin/Stukenbrock, Anja/Szmrecsanyi, Benedikt (Hrsg.) (2013): *Space in Language and Linguistics: Geographical, Interactional, and Cognitive Perspectives*. Berlin/Boston: de Gruyter."
+
+  # --- 2.2.4.3 Aufsätze in Sammelbänden ---
+  - id: deppermann2012
+    source: Vademecum 2.2.4.3
+    type: chapter
+    author: [Deppermann, Arnulf]
+    year: 2012
+    title: "Über Sätze in Gesprächsbeiträgen - wann sie beginnen und wann man sie braucht"
+    editor: [Cortès, Colette]
+    container: "Satzeröffnung. Formen, Funktionen, Strategien"
+    place: Tübingen
+    publisher: Stauffenburg
+    pages: "1–14"
+    expected: "Deppermann, Arnulf (2012): Über Sätze in Gesprächsbeiträgen - wann sie beginnen und wann man sie braucht. In: Cortès, Colette (Hrsg.): *Satzeröffnung. Formen, Funktionen, Strategien*. Tübingen: Stauffenburg, 1–14."
+
+  # The Vademecum gives "a" to "Zur Einführung" and "b" to "Konklusionen", but states
+  # no rule for it. biblatex and Zotero both give the letters in title order
+  # ("Konklusionen" before "Zur Einführung"), so the letters are swapped here.
+  # citeproc-py (used to test the Zotero style) cannot add the letters a/b at all.
+  # Zotero itself can, so those cases are skipped for Zotero.
+  - id: deppermann2010a
+    source: Vademecum 2.2.4.3
+    skip_zotero: true
+    type: chapter
+    author: [Deppermann, Arnulf]
+    year: 2010
+    title: "Zur Einführung: 'Verstehen in professionellen Handlungsfeldern' als Gegenstand einer ethnographischen Konversationsanalyse"
+    editor: [Deppermann, Arnulf, Reitemeier, Ulrich, Schmitt, Reinhold, Spranz-Fogasy, Thomas]
+    container: "Verstehen in professionellen Handlungsfeldern"
+    place: Tübingen
+    publisher: Narr
+    pages: "7–25"
+    expected: "Deppermann, Arnulf (2010b): Zur Einführung: 'Verstehen in professionellen Handlungsfeldern' als Gegenstand einer ethnographischen Konversationsanalyse. In: Deppermann, Arnulf/Reitemeier, Ulrich/Schmitt, Reinhold/Spranz-Fogasy, Thomas (Hrsg.): *Verstehen in professionellen Handlungsfeldern*. Tübingen: Narr, 7–25."
+
+  - id: deppermann2010b
+    source: Vademecum 2.2.4.3
+    skip_zotero: true
+    type: chapter
+    author: [Deppermann, Arnulf]
+    year: 2010
+    title: "Konklusionen: Interaktives Verstehen im Schnittpunkt von Sequenzialität, Kooperation und sozialer Struktur"
+    editor: [Deppermann, Arnulf, Reitemeier, Ulrich, Schmitt, Reinhold, Spranz-Fogasy, Thomas]
+    container: "Verstehen in professionellen Handlungsfeldern"
+    place: Tübingen
+    publisher: Narr
+    pages: "363–384"
+    expected: "Deppermann, Arnulf (2010a): Konklusionen: Interaktives Verstehen im Schnittpunkt von Sequenzialität, Kooperation und sozialer Struktur. In: Deppermann, Arnulf/Reitemeier, Ulrich/Schmitt, Reinhold/Spranz-Fogasy, Thomas (Hrsg.): *Verstehen in professionellen Handlungsfeldern*. Tübingen: Narr, 363–384."
+
+  # --- 2.2.4.4 Handbücher, Enzyklopädien, Lexika ---
+  - id: behrens2006
+    source: Vademecum 2.2.4.4
+    type: entry-encyclopedia
+    author: [Behrens, Heike]
+    year: 2006
+    title: "Language development: morphology"
+    editor: [Brown, Keith]
+    container: "Encyclopedia of Language and Linguistics"
+    volume: "6"
+    edition: "2"
+    place: Amsterdam
+    publisher: Elsevier
+    pages: "373–376"
+    expected: "Behrens, Heike (2006): Language development: morphology. In: Brown, Keith (Hrsg.): *Encyclopedia of Language and Linguistics*. Bd. 6. 2. Aufl. Amsterdam: Elsevier, 373–376."
+
+  - id: behrens2015
+    source: Vademecum 2.2.4.4
+    type: chapter
+    author: [Behrens, Heike]
+    year: 2015
+    title: "The acquisition of grammatical categories"
+    editor: [Bavin, Edith, Naigles, Letitia]
+    container: "The Cambridge Handbook of Child Language"
+    edition: "2"
+    place: Cambridge
+    publisher: Cambridge University Press
+    pages: "250–270"
+    expected: "Behrens, Heike (2015): The acquisition of grammatical categories. In: Bavin, Edith/Naigles, Letitia (Hrsg.): *The Cambridge Handbook of Child Language*. 2. Aufl. Cambridge: Cambridge University Press, 250–270."
+
+  - id: hausendorf2005
+    source: Vademecum 2.2.4.4
+    type: chapter
+    author: [Hausendorf, Heiko, Quasthoff, Uta M.]
+    year: 2005
+    title: "Konversations-/Diskursanalyse: (Sprach)Entwicklung durch Interaktion"
+    editor: [Mey, Günter]
+    container: "Handbuch Qualitative Entwicklungspsychologie"
+    place: Köln
+    publisher: Kölner Studien Verlag
+    pages: "585–618"
+    expected: "Hausendorf, Heiko/Quasthoff, Uta M. (2005): Konversations-/Diskursanalyse: (Sprach)Entwicklung durch Interaktion. In: Mey, Günter (Hrsg.): *Handbuch Qualitative Entwicklungspsychologie*. Köln: Kölner Studien Verlag, 585–618."
+
+  - id: linke2009
+    source: Vademecum 2.2.4.4
+    type: chapter
+    author: [Linke, Angelika]
+    year: 2009
+    title: "Stil und Kultur"
+    editor: [Fix, Ulla, Gardt, Andreas, Knape, Joachim]
+    container: "Rhetorik und Stilistik/Rhetoric and Stylistics. Ein internationales Handbuch historischer und systematischer Forschung/An International Handbook of Historical and Systematic Research"
+    place: Berlin/New York
+    publisher: de Gruyter
+    pages: "1131–1144"
+    expected: "Linke, Angelika (2009): Stil und Kultur. In: Fix, Ulla/Gardt, Andreas/Knape, Joachim (Hrsg.): *Rhetorik und Stilistik/Rhetoric and Stylistics. Ein internationales Handbuch historischer und systematischer Forschung/An International Handbook of Historical and Systematic Research*. Berlin/New York: de Gruyter, 1131–1144."
+
+  # --- 2.2.4.5 Aufsätze in Fachzeitschriften ---
+  - id: guenthner2000
+    source: Vademecum 2.2.4.5
+    type: article-journal
+    author: [Günthner, Susanne]
+    year: 2000
+    title: "Grammatik im Gespräch: Zur Verwendung von »wobei« im gesprochenen Deutsch"
+    container: "Sprache und Literatur"
+    volume: "85"
+    issue: "31"
+    pages: "57–74"
+    expected: "Günthner, Susanne (2000): Grammatik im Gespräch: Zur Verwendung von »wobei« im gesprochenen Deutsch. In: *Sprache und Literatur* 85 (31), 57–74."
+
+  - id: stukenbrock2014
+    source: Vademecum 2.2.4.5
+    type: article-journal
+    author: [Stukenbrock, Anja]
+    year: 2014
+    title: "Pointing to an 'empty' space: Deixis am Phantasma in face-to-face interaction"
+    container: "Journal of Pragmatics"
+    volume: "74"
+    pages: "70–93"
+    expected: "Stukenbrock, Anja (2014): Pointing to an 'empty' space: Deixis am Phantasma in face-to-face interaction. In: *Journal of Pragmatics* 74, 70–93."
+
+  # --- 2.2.4.6 Hochschulveröffentlichungen ---
+  # The Vademecum writes the year as "XXXX"; 2020 is used instead.
+  - id: mustermann2020
+    source: Vademecum 2.2.4.6
+    type: thesis
+    author: [Mustermann, Margret]
+    year: 2020
+    title: "Titel"
+    genre: "Unveröffentlichte Dissertation"
+    publisher: "Universität ZZZ"
+    expected: "Mustermann, Margret (2020): *Titel*. Unveröffentlichte Dissertation, Universität ZZZ."
+
+  # --- 2.2.4.7 Internetquellen ---
+  # The Vademecum only gives a pattern here, no real example.
+  # Name, title and URL are placeholders filled into that pattern.
+  - id: muster2019
+    source: Vademecum 2.2.4.7 (pattern)
+    type: webpage
+    author: [Muster, Martha]
+    year: 2018
+    title: "Titel. Untertitel"
+    url: "http://www.example.org/seite"
+    accessed: "2019-01-01"
+    expected: "Muster, Martha (2018): *Titel. Untertitel*. Online unter: http://www.example.org/seite (konsultiert am 01.01.2019)."
+
+citations:
+  # "latex" picks the biblatex command. narrative = \textcite (author outside the brackets).
+  # Zotero has no narrative citation in the style itself, so those cases are LaTeX only.
+  - {id: page,         source: "2.2.3", key: auer2013,        locator: "24",    expected: "(Auer 2013: 24)"}
+  - {id: narrative,    source: "2.2.3", key: auer2013,        locator: "24",    narrative: true, expected: "Auer (2013: 24)"}
+  - {id: paraphrase,   source: "2.2.3", key: auer2013,        locator: "24",    prefix: "vgl.", expected: "(vgl. Auer 2013: 24)"}
+  - {id: two_pages,    source: "2.2.3", key: auer2013,        locator: "24 f.",  expected: "(Auer 2013: 24 f.)"}
+  - {id: three_pages,  source: "2.2.3", key: auer2013,        locator: "24 ff.", expected: "(Auer 2013: 24 ff.)"}
+  - {id: et_al,        source: "2.2.3", key: meibauer2015,                      expected: "(Meibauer et al. 2015)"}
+  - {id: two_authors,  source: "2.2.3", key: hausendorf2005,  locator: "41",    expected: "(Hausendorf/Quasthoff 2005: 41)"}
+  - {id: year_a,       source: "2.2.4.3", key: deppermann2010a, locator: "22",  skip_zotero: true, expected: "(Deppermann 2010b: 22)"}
+  - {id: year_b,       source: "2.2.4.3", key: deppermann2010b, locator: "374", skip_zotero: true, expected: "(Deppermann 2010a: 374)"}
+  - {id: editors,      source: "2.2.3", key: auer2013space,                     expected: "(Auer et al. 2013)"}
