@@ -28,6 +28,7 @@ REPO_DIR = EVAL_DIR.parent
 BUILD_DIR = EVAL_DIR / "build"
 CSL_FILE = REPO_DIR / "universitat-heidelberg-germanistische-linguistik.csl"
 CFG_FILE = REPO_DIR / "biblatex.cfg"
+ODT_FILE = EVAL_DIR / "man_eval.odt"
 
 
 # ---------------------------------------------------------------- test cases
@@ -227,6 +228,52 @@ def render_zotero(entries, citations):
     return cites, [as_text(line) for line in output["bibliography"]]
 
 
+# ---------------------------------------------------------------- word processor
+
+ODT_NS = {"text": "urn:oasis:names:tc:opendocument:xmlns:text:1.0",
+          "style": "urn:oasis:names:tc:opendocument:xmlns:style:1.0",
+          "fo": "urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"}
+
+
+def render_odt(entries, citations):
+    """Return ({}, [bibliography lines]) from man_eval.odt.
+
+    man_eval.odt is made by hand: the "Citation-Eval" collection inserted as a
+    bibliography with the Zotero plugin in LibreOffice. It holds no citations.
+    """
+    import xml.etree.ElementTree as ET
+    import zipfile
+
+    with zipfile.ZipFile(ODT_FILE) as odt:
+        root = ET.fromstring(odt.read("content.xml"))
+    q = lambda prefix, name: f"{{{ODT_NS[prefix]}}}{name}"
+
+    italic = set()
+    for s in root.iter(q("style", "style")):
+        props = s.find("style:text-properties", ODT_NS)
+        if props is not None and props.get(q("fo", "font-style")) == "italic":
+            italic.add(s.get(q("style", "name")))
+
+    def text_of(element):
+        """Text of an element, italics as *...*."""
+        parts = [element.text or ""]
+        for child in element:
+            if child.tag == q("text", "s"):
+                parts.append(" " * int(child.get(q("text", "c"), "1")))
+            elif child.tag == q("text", "tab"):
+                parts.append(" ")
+            else:
+                inner = text_of(child)
+                if child.get(q("text", "style-name")) in italic and inner.strip():
+                    inner = f"*{inner}*"
+                parts.append(inner)
+            parts.append(child.tail or "")
+        return "".join(parts)
+
+    lines = [text_of(p) for p in root.iter(q("text", "p"))]
+    return {}, [line for line in lines if line.strip()]
+
+
 # ---------------------------------------------------------------- comparison
 
 def closest(expected, candidates):
@@ -259,6 +306,8 @@ def evaluate(name, render, entries, citations, show_passed):
     for c in citations:
         if c.narrative and render is render_zotero:
             continue  # the Zotero style has no narrative citation
+        if render is render_odt:
+            continue  # the document holds no citations
         total += 1
         want, got = normalize(c.expected), normalize(cites.get(c.id, "(no output)"))
         ok = want == got
@@ -272,11 +321,12 @@ def evaluate(name, render, entries, citations, show_passed):
     return failed
 
 
-def main(style: str = typer.Option("all", help="latex, zotero or all"),
+def main(style: str = typer.Option("all", help="latex, zotero, odt or all"),
          show_passed: bool = typer.Option(False, help="Also list the passed cases")):
     entries, citations = load_cases()
     renderers = {"latex": ("LaTeX (biblatex.cfg)", render_latex),
-                 "zotero": ("Zotero (.csl)", render_zotero)}
+                 "zotero": ("Zotero (.csl)", render_zotero),
+                 "odt": ("Word processor (man_eval.odt)", render_odt)}
     chosen = renderers if style == "all" else {style: renderers[style]}
     failed = sum(evaluate(name, render, entries, citations, show_passed)
                  for name, render in chosen.values())
