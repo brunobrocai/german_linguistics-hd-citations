@@ -56,6 +56,19 @@ entries:
     publisher: J.B. Metzler
     expected: "Meibauer, Jörg/Demske, Ulrike/Geilfuss-Wolfgang, Jochen/Pafel, Jürgen/Ramers, Karl Heinz/Rothweiler, Monika/Steinbach, Markus (2015): *Einführung in die germanistische Linguistik*. 3., überarb. und akt. Aufl. Stuttgart/Weimar: J.B. Metzler."
 
+  # The "Standardformat" box at the start of 2.2.4. Unlike all other examples it
+  # separates the places with a comma. Kept exactly as written, on purpose: both
+  # styles print the place as it is typed, and this case checks that.
+  - id: stukenbrock2015
+    source: Vademecum 2.2.4 (Standardformat)
+    type: book
+    author: [Stukenbrock, Anja]
+    year: 2015
+    title: "Deixis in der face-to-face Interaktion"
+    place: "Berlin, Boston"
+    publisher: de Gruyter
+    expected: "Stukenbrock, Anja (2015): *Deixis in der face-to-face Interaktion*. Berlin, Boston: de Gruyter."
+
   # --- 2.2.4.2 Sammelbände ---
   - id: auer2013space
     source: Vademecum 2.2.4.2
@@ -84,14 +97,12 @@ entries:
   # The Vademecum gives "a" to "Zur Einführung" and "b" to "Konklusionen", but states
   # no rule for it. biblatex and Zotero both give the letters in title order
   # ("Konklusionen" before "Zur Einführung"), so the letters are swapped here.
-  # citeproc-py (used to test the Zotero style) cannot add the letters a/b at all.
-  # Zotero itself can, so those cases are skipped for Zotero.
   - id: deppermann2010a
     source: Vademecum 2.2.4.3
-    skip_zotero: true
     type: chapter
     author: [Deppermann, Arnulf]
     year: 2010
+    # Fails for Zotero on purpose: Zotero turns the straight quotes into „…“ (see README).
     title: "Zur Einführung: 'Verstehen in professionellen Handlungsfeldern' als Gegenstand einer ethnographischen Konversationsanalyse"
     editor: [Deppermann, Arnulf, Reitemeier, Ulrich, Schmitt, Reinhold, Spranz-Fogasy, Thomas]
     container: "Verstehen in professionellen Handlungsfeldern"
@@ -102,7 +113,6 @@ entries:
 
   - id: deppermann2010b
     source: Vademecum 2.2.4.3
-    skip_zotero: true
     type: chapter
     author: [Deppermann, Arnulf]
     year: 2010
@@ -180,7 +190,8 @@ entries:
     container: "Sprache und Literatur"
     volume: "85"
     issue: "31"
-    pages: "57–74"
+    # Typed with a hyphen, like in Zotero. Both styles must turn it into a dash.
+    pages: "57-74"
     expected: "Günthner, Susanne (2000): Grammatik im Gespräch: Zur Verwendung von »wobei« im gesprochenen Deutsch. In: *Sprache und Literatur* 85 (31), 57–74."
 
   - id: stukenbrock2014
@@ -188,6 +199,7 @@ entries:
     type: article-journal
     author: [Stukenbrock, Anja]
     year: 2014
+    # Fails for Zotero on purpose: Zotero turns the straight quotes into „…“ (see README).
     title: "Pointing to an 'empty' space: Deixis am Phantasma in face-to-face interaction"
     container: "Journal of Pragmatics"
     volume: "74"
@@ -229,6 +241,6 @@ citations:
   - {id: three_pages,  source: "2.2.3", key: auer2013,        locator: "24 ff.", expected: "(Auer 2013: 24 ff.)"}
   - {id: et_al,        source: "2.2.3", key: meibauer2015,                      expected: "(Meibauer et al. 2015)"}
   - {id: two_authors,  source: "2.2.3", key: hausendorf2005,  locator: "41",    expected: "(Hausendorf/Quasthoff 2005: 41)"}
-  - {id: year_a,       source: "2.2.4.3", key: deppermann2010a, locator: "22",  skip_zotero: true, expected: "(Deppermann 2010b: 22)"}
-  - {id: year_b,       source: "2.2.4.3", key: deppermann2010b, locator: "374", skip_zotero: true, expected: "(Deppermann 2010a: 374)"}
+  - {id: year_a,       source: "2.2.4.3", key: deppermann2010a, locator: "22",  expected: "(Deppermann 2010b: 22)"}
+  - {id: year_b,       source: "2.2.4.3", key: deppermann2010b, locator: "374", expected: "(Deppermann 2010a: 374)"}
   - {id: editors,      source: "2.2.3", key: auer2013space,                     expected: "(Auer et al. 2013)"}

@@ -1,0 +1,8 @@
+{
+  "name": "citation-style-eval",
+  "private": true,
+  "description": "Renders the Zotero style with citeproc-js, the citation processor Zotero uses.",
+  "dependencies": {
+    "citeproc": "^2.4.63"
+  }
+}

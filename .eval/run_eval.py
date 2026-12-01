@@ -1,21 +1,23 @@
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["pyyaml", "citeproc-py", "typer"]
+# dependencies = ["pyyaml", "typer"]
 # ///
 """Check both citation styles against the examples in the Vademecum.
 
 Reads cases.yaml, renders every case with
   - the LaTeX style (biblatex.cfg, compiled with pdflatex + biber) and
-  - the Zotero style (the .csl file, rendered with citeproc-py),
+  - the Zotero style (the .csl file, rendered with citeproc-js, like in Zotero),
 and compares the result with the line the Vademecum prints.
 
 Run from anywhere:  uv run .eval/run_eval.py [--style latex|zotero|all] [--show-passed]
 """
+import json
 import re
 import shutil
 import subprocess
 import unicodedata
 from dataclasses import dataclass, field
+from html import unescape
 from pathlib import Path
 
 import typer
@@ -51,7 +53,6 @@ class Entry:
     genre: str = ""
     url: str = ""
     accessed: str = ""
-    skip_zotero: bool = False
 
     @staticmethod
     def names(flat):
@@ -113,7 +114,6 @@ class CitationCase:
     locator: str = ""
     prefix: str = ""
     narrative: bool = False
-    skip_zotero: bool = False
 
 
 def load_cases():
@@ -199,37 +199,32 @@ def render_latex(entries, citations):
 # ---------------------------------------------------------------- Zotero style
 
 def render_zotero(entries, citations):
-    """Return ({citation id: text}, [bibliography lines])."""
-    from citeproc import (Citation, CitationItem, CitationStylesBibliography,
-                          CitationStylesStyle, Locator, formatter)
-    from citeproc.source.json import CiteProcJSON
+    """Return ({citation id: text}, [bibliography lines]).
 
-    style = CitationStylesStyle(str(CSL_FILE), locale="de-DE", validate=False)
-    bib = CitationStylesBibliography(
-        style, CiteProcJSON([e.to_csl() for e in entries]), formatter.html)
-
+    Uses citeproc-js (render_zotero.js), the same citation processor as Zotero.
+    """
+    if not (EVAL_DIR / "node_modules" / "citeproc").exists():
+        raise RuntimeError("citeproc-js is missing. Install it once with: npm install --prefix .eval")
     cases = [c for c in citations if not c.narrative]
-    objects = []
-    for c in cases:
-        options = {}
-        if c.locator:
-            options["locator"] = Locator("page", c.locator)
-        if c.prefix:
-            options["prefix"] = c.prefix + " "
-        objects.append(Citation([CitationItem(c.key, **options)]))
-    # Register every entry, so that the bibliography holds all of them
-    for e in entries:
-        bib.register(Citation([CitationItem(e.id)]))
-    for obj in objects:
-        bib.register(obj)
+    request = {
+        "style": str(CSL_FILE),
+        "items": [e.to_csl() for e in entries],
+        "citations": [{"id": c.id, "key": c.key, "locator": c.locator, "prefix": c.prefix}
+                      for c in cases],
+    }
+    result = subprocess.run(["node", str(EVAL_DIR / "render_zotero.js")],
+                            input=json.dumps(request), capture_output=True,
+                            text=True, encoding="utf-8")
+    if result.returncode != 0:
+        raise RuntimeError(f"render_zotero.js failed:\n{result.stderr}")
+    output = json.loads(result.stdout)
 
     def as_text(html):
-        html = re.sub(r"</?i>", "*", str(html))
-        return re.sub(r"<[^>]+>", "", html).replace("&amp;", "&")
+        html = re.sub(r"</?i>", "*", html)
+        return unescape(re.sub(r"<[^>]+>", "", html))
 
-    cites = {c.id: as_text(bib.cite(obj, lambda item: None))
-             for c, obj in zip(cases, objects)}
-    return cites, [as_text(line) for line in bib.bibliography()]
+    cites = {key: as_text(value) for key, value in output["cites"].items()}
+    return cites, [as_text(line) for line in output["bibliography"]]
 
 
 # ---------------------------------------------------------------- comparison
@@ -246,9 +241,6 @@ def closest(expected, candidates):
 
 def evaluate(name, render, entries, citations, show_passed):
     cites, bib_lines = render(entries, citations)
-    if render is render_zotero:
-        entries = [e for e in entries if not e.skip_zotero]
-        citations = [c for c in citations if not c.skip_zotero]
     bib_lines = [normalize(line) for line in bib_lines]
     failed = 0
     total = 0
