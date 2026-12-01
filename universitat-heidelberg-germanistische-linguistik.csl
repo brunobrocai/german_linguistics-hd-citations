@@ -15,7 +15,7 @@
     <category field="linguistics"/>
     <category field="humanities"/>
     <summary>Inoffcial citation style for German linguistics in Heidelberg according to the Vademecum 2021</summary>
-    <updated>2023-11-18T05:28:52+00:00</updated>
+    <updated>2026-12-01T00:00:00+00:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale xml:lang="de">
@@ -105,15 +105,17 @@
         </group>
       </if>
       <else-if type="thesis" match="any">
-        <group suffix=".">
+        <!-- "Unveröffentlichte Dissertation, Universität ZZZ." -->
+        <group delimiter=", " suffix=".">
           <text variable="genre"/>
+          <text variable="publisher"/>
         </group>
       </else-if>
     </choose>
   </macro>
   <macro name="publisher">
     <choose>
-      <if type="article-newspaper" match="none">
+      <if type="article-newspaper thesis" match="none">
         <group delimiter=": ">
           <text variable="publisher-place"/>
           <choose>
@@ -145,7 +147,6 @@
   </macro>
   <macro name="pages">
     <group delimiter=" ">
-      <text term="page" form="short"/>
       <text variable="page"/>
     </group>
   </macro>
@@ -154,7 +155,7 @@
       <if is-numeric="edition">
         <group>
           <number variable="edition" form="numeric" suffix=". "/>
-          <text term="edition"/>
+          <text term="edition" form="short"/>
         </group>
       </if>
       <else>
@@ -217,7 +218,7 @@
       </else>
     </choose>
   </macro>
-  <citation et-al-min="3" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
+  <citation et-al-min="4" et-al-use-first="1" disambiguate-add-year-suffix="true" collapse="year">
     <sort>
       <key macro="author-short"/>
       <key variable="author"/>
@@ -233,7 +234,7 @@
       </group>
     </layout>
   </citation>
-  <bibliography delimiter-precedes-et-al="never" et-al-min="8" et-al-use-first="6">
+  <bibliography delimiter-precedes-et-al="never">
     <sort>
       <key macro="author"/>
       <key variable="issued"/>
